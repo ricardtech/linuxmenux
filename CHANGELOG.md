@@ -2,6 +2,28 @@
 
 Todas as mudanças notáveis do **Linux Menux - Monitor** serão documentadas neste arquivo (formato baseado em Keep a Changelog, com datas no padrão brasileiro `DD/MM/AAAA`).
 
+## [1.6.0] - 21/12/2026
+
+### 📊 Métricas de Código
+- **Total**: **20.244 linhas** de código em **69 arquivos-fonte** (`33` `.vue` · `15` `.py` · `8` `.js` · `7` `.rs` · `3` `.sh` · `1` `.service` · `1` `.html` · `1` `.css`).
+
+### Adicionado
+- **Novo Backend Nativo em Rust (`backend_rust/`)**:
+  - Implementado servidor HTTP/WebSocket em **Rust (`Axum 0.8 + Tokio + portable-pty 0.9 + sysinfo 0.33 + rusqlite 0.44`)** visando consumo `< 12 MB RAM` sem dependência de runtime Python/`venv` em produção.
+  - **Autenticação & Segurança (`src/auth.rs`):** 100% compatível com `auth.json`, `jwt_secret.key`, `api_tokens.json` (`lmx_*`), `PBKDF2-HMAC-SHA256` (200.000 iterações), JWT `HS256`, TOTP `SHA1` (6 dígitos) e headers de segurança (`nosniff`, `SAMEORIGIN`, `strict-origin-when-cross-origin`).
+  - **Terminal WebSocket PTY (`src/terminal.rs`):** Tickets de uso único com TTL de 5s (`POST /api/terminal/ticket`) e sessão PTY interativa (`/ws/terminal`) via `portable-pty` com suporte a `resize` e `ping`/`pong`.
+  - **Métricas & SQLite (`src/metrics.rs`):** Coleta nativa via `sysinfo` (CPU, RAM, Swap, discos, processos) com persistência em `metrics_history.db` (retenção de 7 dias).
+  - **Docker, Firewall & Updates (`src/docker.rs`, `src/updates.rs`):** Inspeção de containers/serviços Swarm, logs, ações (`start`/`stop`/`restart`/`pause`/`unpause`), firewall (`ufw`/`nftables`/`iptables`) e checagem multi-distro (`pacman`/`apt`/`dnf`/`zypper`).
+  - **Testes:** `cargo test` validado no `srv01br` (`/tmp/linuxmenux_rust_build`, `rust:1-bookworm`) com **2 passed, 0 failed**.
+
+## [1.5.3] - 21/12/2026
+
+### 📊 Métricas de Código
+- **Total**: **18.502 linhas** de código em **62 arquivos-fonte** (`33` `.vue` · `15` `.py` · `10` `.js` · `2` `.html` · `2` `.css`).
+
+### Corrigido / Adicionado
+- **Habilitação PWA (`frontend/index.html`, `frontend/src/main.js`)**: Adicionados `<link rel="manifest" href="/manifest.json">`, `<link rel="apple-touch-icon">`, `<link rel="icon" sizes="192x192">` e `theme-color`, além do registro do Service Worker `/sw.js`.
+
 ## [1.5.2] - 27/11/2026
 
 ### 📊 Métricas de Código
