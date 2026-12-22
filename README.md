@@ -7,12 +7,16 @@
 [![Versão](https://img.shields.io/badge/versão-1.6.0-orange.svg)](./CHANGELOG.md)
 [![Forgejo](https://img.shields.io/badge/Forgejo-Self--Hosted-ea580c?logo=forgejo)](https://git.ricardtech.top/RicardTech/linuxmenux)
 [![GitLab](https://img.shields.io/badge/GitLab-Triplo--Push-fc6d26?logo=gitlab)](https://gitlab.com/ricard-tech/linuxmenux)
-[![Métricas](https://img.shields.io/badge/RicardTech-Metrics-0ea5e9)](https://git.ricardtech.top/RicardTech/ricardtech-metrics)
+[![Métricas](https://img.shields.io/badge/RicardTech-Metrics-0ea5e9)](https://github.com/alaxricardsilva/ricardtech-metrics)
 [![Licença](https://img.shields.io/badge/licença-GPLv2-blue.svg)](./LICENSE)
 
-📊 **Métricas do Ecossistema Ricard Tech**: [https://git.ricardtech.top/RicardTech/ricardtech-metrics](https://git.ricardtech.top/RicardTech/ricardtech-metrics)
-
-[![Métricas do Linux Menux - Monitor](https://git.ricardtech.top/RicardTech/ricardtech-metrics/raw/branch/main/charts/linuxmenux.svg)](https://git.ricardtech.top/RicardTech/ricardtech-metrics)
+<!-- ricardtech-metrics:start -->
+<p align="center">
+  <a href="https://github.com/alaxricardsilva/ricardtech-metrics">
+    <img src="https://raw.githubusercontent.com/alaxricardsilva/ricardtech-metrics/main/charts/linuxmenux.svg" alt="Métricas do Repositório" />
+  </a>
+</p>
+<!-- ricardtech-metrics:end -->
 
 > Dashboard Web e Terminal Interativo para servidores Linux com suporte nativo a **Docker Swarm, Compose, Dokploy, Traefik, Firewall, Cloudflare R2 e Multi-Distro (BigLinux, Manjaro, Arch, Ubuntu, Debian, RHEL, Rocky, Alma, openSUSE, Fedora)**.
 
